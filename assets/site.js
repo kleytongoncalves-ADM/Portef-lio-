@@ -134,7 +134,7 @@
   };
   if (root.classList.contains('rv')) {
     requestAnimationFrame(() => {
-      const els = $$('.sec__head, .domain, .card, .layers, .lpanel, .pipeline, .scale__item, .job, .pair, .tool, .arch, .flow, .cta, .qtabs, .ptabs, .competencias')
+      const els = $$('.sec__head, .domain, .card, .layers, .lpanel, .pipeline, .scale__item, .job, .pair, .tool, .arch, .flow, .cta, .qtabs, .ptabs, .competencias, .evo__step, .stackflow')
         .filter(el => el.getBoundingClientRect().top > innerHeight * 0.92);
       els.forEach(el => el.setAttribute('data-rv', ''));
       revealOnce(els, el => el.classList.add('in'));
