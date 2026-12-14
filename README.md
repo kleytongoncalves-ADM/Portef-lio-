@@ -1,6 +1,8 @@
 # Kleyton Gonçalves Silva · portfólio e currículo
 
-Site estático (HTML, CSS e JavaScript puros, sem build), compatível com GitHub Pages: <https://kleytongoncalves-adm.github.io/Portef-lio-/>.
+Site estático (HTML, CSS e JavaScript puros, sem build), publicado no Cloudflare Pages: <https://kleytongoncalves.pages.dev/>.
+
+Cada commit em `main` é publicado automaticamente pela integração do Cloudflare Pages com este repositório (sem comando de build, pasta de saída `/`). Pull requests ganham uma prévia própria.
 
 ## Páginas
 
@@ -17,7 +19,8 @@ assets/
   site.js    interações e demonstrações (gráficos SVG próprios, abas, filtros, simuladores)
   data.js    base FICTÍCIA de demonstração (gerador determinístico)
   og.png     imagem de compartilhamento
-  mark.svg   ícone
+  mark.svg   ícone (monograma K com nós de dados) + icon-192/512 e apple-touch-icon
+favicon.ico, site.webmanifest, _headers (cabeçalhos do Cloudflare Pages)
 ```
 
 ## Confidencialidade

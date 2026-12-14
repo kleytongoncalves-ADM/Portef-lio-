@@ -564,7 +564,7 @@ input[type=date] { color-scheme: inherit; }
 .list--hours li { grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; }
 .list--hours span { grid-column: 1; }
 .list--hours em { grid-row: 1 / span 2; grid-column: 2; font-style: normal; font-size: 13px; color: var(--green); padding: 4px 9px; border: 1px solid var(--line); border-radius: 7px; }
-.tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.tools { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .tool { background: var(--card); padding: 22px; }
 .tool h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--green); margin-bottom: 14px; font-weight: 500; }
 .tool ul { list-style: none; display: grid; gap: 8px; }
@@ -586,6 +586,37 @@ input[type=date] { color-scheme: inherit; }
 .domains > .domain:nth-child(3n+2)[data-rv], .scale > :nth-child(5n+2)[data-rv], .pairs > :nth-child(3n+2)[data-rv] { transition-delay: .08s; }
 .domains > .domain:nth-child(3n)[data-rv], .scale > :nth-child(5n+3)[data-rv], .pairs > :nth-child(3n)[data-rv] { transition-delay: .16s; }
 .scale > :nth-child(5n+4)[data-rv] { transition-delay: .24s; } .scale > :nth-child(5n)[data-rv] { transition-delay: .32s; }
+
+
+/* ---------- Como trabalho hoje ---------- */
+.evo { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: evo; position: relative; }
+.evo__step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 20px 20px; box-shadow: var(--shadow); }
+.evo__step::after { content: ""; position: absolute; top: 34px; right: -17px; width: 18px; height: 2px; background: linear-gradient(90deg, var(--line), var(--green)); }
+.evo__step:last-child::after { display: none; }
+.evo__step:last-child { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); }
+.evo__n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; font-size: 12px; color: var(--green-ink); background: var(--green); margin-bottom: 14px; }
+.evo__step h3 { font-size: 20px; margin-bottom: 4px; }
+.evo__tool { font-size: 11.5px; letter-spacing: .04em; color: var(--green); margin-bottom: 12px; }
+.evo__step p:last-child { color: var(--text-2); font-size: 14.5px; }
+.stackflow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; padding: 16px 18px; border: 1px dashed var(--line); border-radius: var(--r); }
+.stackflow .sf { display: grid; gap: 2px; padding: 9px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+.stackflow .sf small { font: 500 11px var(--f-mono); color: var(--text-2); letter-spacing: .04em; }
+.stackflow .sf--hl { border-color: var(--green); }
+.stackflow .sf--hl small { color: var(--green); }
+.stackflow i { flex: 0 0 22px; height: 2px; background: var(--green); position: relative; opacity: .8; }
+.stackflow i::after { content: ""; position: absolute; right: -1px; top: -3px; border: 4px solid transparent; border-left: 6px solid var(--green); border-right: 0; }
+.projs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.proj { display: flex; flex-direction: column; gap: 12px; }
+.proj > p:not(.proj__k):not(.muted) { color: var(--text-2); font-size: 15px; }
+.proj__k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--green); }
+.proj h3 { font-size: 22px; margin: 0; }
+.proj__n { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.proj__n li { font-size: 12.5px; color: var(--text-2); padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.proj__n b { color: var(--text); margin-right: 4px; font-weight: 600; }
+.proj .tags { margin-top: auto; }
+.proj__a { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 1080px) { .evo { grid-template-columns: repeat(2, 1fr); } .evo__step::after { display: none; } }
+@media (max-width: 760px) { .evo, .projs { grid-template-columns: 1fr; } .stackflow i { flex-basis: 14px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
