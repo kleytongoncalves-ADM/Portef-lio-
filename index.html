@@ -362,7 +362,7 @@
     <div class="lpanel" role="tabpanel" id="pn-l3" aria-labelledby="tab-l3" hidden>
       <div class="split split--wide">
         <div>
-          <h3>Interface web em Google Apps Script</h3>
+          <h3>Interface web de acesso restrito</h3>
           <p>Uma aplicação web de acesso restrito a usuários autorizados, que publica os mesmos painéis em uma interface de navegação. As justificativas registradas na aplicação voltam para a planilha por rotina automática periódica ou por atualização manual.</p>
           <ul class="checks">
             <li>Consultar painéis e aplicar filtros</li>
@@ -717,15 +717,15 @@
 <section class="sec" id="arquitetura" aria-labelledby="t-arq">
   <div class="wrap">
     <header class="sec__head">
-      <p class="kicker mono">07 · Arquitetura dos controles em planilha</p>
-      <h2 id="t-arq">Sistemas em camadas: registro, regras e visualização separados.</h2>
-      <p>Separar registros operacionais, regras de negócio e visualização gerencial deixa cada parte mais fácil de conferir, corrigir e evoluir.</p>
+      <p class="kicker mono">07 · Arquitetura atual</p>
+      <h2 id="t-arq">Código, banco e site separados, e cada mudança testada antes de ir ao ar.</h2>
+      <p>O princípio de separar registro, regras e visualização continua. O que mudou é onde cada parte vive: o código no GitHub, os dados e as regras de acesso no banco, e o site publicado automaticamente na Cloudflare.</p>
     </header>
 
     <div class="arch">
       <svg class="arch__svg" viewBox="0 0 960 270" role="img" aria-labelledby="arch-t arch-d">
         <title id="arch-t">Diagrama da arquitetura de dados</title>
-        <desc id="arch-d">Planilhas operacionais e bases auxiliares alimentam, por IMPORTRANGE, a camada de tratamento com fórmulas avançadas. Ela abastece os painéis gerenciais, que são publicados na aplicação web em Apps Script. A aplicação devolve justificativas por sincronização e exporta relatórios em PDF.</desc>
+        <desc id="arch-d">O código no GitHub e as cargas vindas de planilhas passam pelo GitHub Actions, que testa e aplica as migrações no banco de dados Supabase (PostgreSQL, com regras de acesso por perfil). A aplicação web, publicada na Cloudflare, lê e grava no banco e entrega painéis por perfil e relatórios em PDF e Excel. Cada registro feito no site volta ao banco com histórico.</desc>
         <g class="arch__links">
           <path id="lk1" d="M180 80 C250 80 260 150 330 150"/>
           <path id="lk2" d="M180 220 C250 220 260 150 330 150"/>
@@ -743,26 +743,26 @@
           <circle r="4" class="back"><animateMotion dur="4.4s" repeatCount="indefinite"><mpath href="#lk6"/></animateMotion></circle>
         </g>
         <g class="arch__nodes">
-          <g transform="translate(20 50)"><rect width="160" height="60" rx="10"/><text x="16" y="26">Planilhas</text><text x="16" y="44" class="s">operacionais</text></g>
-          <g transform="translate(20 190)"><rect width="160" height="60" rx="10"/><text x="16" y="26">Bases</text><text x="16" y="44" class="s">auxiliares</text></g>
-          <text x="210" y="138" class="tag">IMPORTRANGE</text>
-          <g transform="translate(330 110)" class="hl"><rect width="170" height="80" rx="10"/><text x="16" y="30">Tratamento</text><text x="16" y="50" class="s">fórmulas avançadas</text><text x="16" y="66" class="s">regras de validação</text></g>
-          <g transform="translate(580 110)"><rect width="170" height="80" rx="10"/><text x="16" y="30">Painéis</text><text x="16" y="50" class="s">gerenciais</text><text x="16" y="66" class="s">filtros e relatórios</text></g>
-          <g transform="translate(820 50)"><rect width="120" height="60" rx="10"/><text x="14" y="26">Aplicação</text><text x="14" y="44" class="s">Apps Script</text></g>
-          <g transform="translate(820 190)"><rect width="120" height="60" rx="10"/><text x="14" y="26">Relatórios</text><text x="14" y="44" class="s">em PDF</text></g>
-          <text x="380" y="22" class="tag">sincronização de justificativas → base operacional</text>
+          <g transform="translate(20 50)"><rect width="160" height="60" rx="10"/><text x="16" y="26">Código</text><text x="16" y="44" class="s">GitHub · PRs</text></g>
+          <g transform="translate(20 190)"><rect width="160" height="60" rx="10"/><text x="16" y="26">Planilhas</text><text x="16" y="44" class="s">carga de histórico</text></g>
+          <text x="196" y="138" class="tag">GitHub Actions</text>
+          <g transform="translate(330 110)" class="hl"><rect width="170" height="80" rx="10"/><text x="16" y="30">Banco de dados</text><text x="16" y="50" class="s">Supabase · Postgres</text><text x="16" y="66" class="s">acesso por perfil</text></g>
+          <g transform="translate(580 110)"><rect width="170" height="80" rx="10"/><text x="16" y="30">Aplicação web</text><text x="16" y="50" class="s">Cloudflare Workers</text><text x="16" y="66" class="s">Next.js · TypeScript</text></g>
+          <g transform="translate(820 50)"><rect width="120" height="60" rx="10"/><text x="14" y="26">Painéis</text><text x="14" y="44" class="s">por perfil</text></g>
+          <g transform="translate(820 190)"><rect width="120" height="60" rx="10"/><text x="14" y="26">Relatórios</text><text x="14" y="44" class="s">PDF e Excel</text></g>
+          <text x="330" y="22" class="tag">cada registro feito no site volta ao banco, com histórico</text>
         </g>
       </svg>
     </div>
 
     <ol class="flow mono" aria-label="Fluxo da informação">
-      <li>Entrada de dados</li><li>Validação</li><li>Tratamento</li><li>Consolidação</li><li>Análise</li><li>Visualização</li><li class="end">Decisão</li>
+      <li>Mudança no código</li><li>Pull request</li><li>Testes</li><li>Migração do banco</li><li>Publicação</li><li>Uso no site</li><li class="end">Decisão</li>
     </ol>
 
     <div class="archcards">
-      <article class="card"><h3>Integração entre arquivos</h3><p>Arquivos operacionais e bases auxiliares conectados por IMPORTRANGE, com um caminho único de ida dos dados.</p></article>
-      <article class="card"><h3>Fórmulas e regras</h3><p>Fórmulas avançadas concentram as regras de negócio em uma camada própria, separada da digitação e da apresentação.</p></article>
-      <article class="card"><h3>Google Apps Script</h3><p>Aplicação web, sincronização de justificativas por gatilho de tempo ou manual, exportação em PDF e um instalador que restaura fórmulas a partir de um manifesto.</p></article>
+      <article class="card"><h3>Código versionado</h3><p>Tudo no GitHub. Cada mudança entra por pull request e passa por testes automáticos no GitHub Actions antes de ser incorporada.</p></article>
+      <article class="card"><h3>Banco com regras</h3><p>Dados no Supabase (PostgreSQL), com migrações versionadas, regras de acesso por perfil no próprio banco e histórico de alterações que não se apaga.</p></article>
+      <article class="card"><h3>Publicação contínua</h3><p>O site roda na Cloudflare e é publicado sozinho quando os testes passam. Rotinas agendadas, como cópias do banco, também rodam sem intervenção.</p></article>
     </div>
 
     <h3 class="sub">Princípios que estão em todos os meus controles</h3>
@@ -853,7 +853,7 @@
     <h3 class="sub" id="competencias">Ferramentas e competências</h3>
     <div class="tools">
       <div class="tool"><h4 class="mono">Desenvolvimento web</h4><ul><li>GitHub e pull requests</li><li>GitHub Actions</li><li>Supabase (PostgreSQL)</li><li>Cloudflare Workers</li><li>Next.js e TypeScript</li><li>SQL e migrações</li><li>Testes automáticos</li></ul></div>
-      <div class="tool"><h4 class="mono">Dados e automação</h4><ul><li>Google Planilhas</li><li>Microsoft Excel</li><li>Google Apps Script</li><li>IMPORTRANGE</li><li>Fórmulas avançadas</li><li>Modelagem de dados</li><li>Automação de processos</li></ul></div>
+      <div class="tool"><h4 class="mono">Dados e automação</h4><ul><li>Google Planilhas</li><li>Microsoft Excel</li><li>Google Apps Script</li><li>Fórmulas avançadas</li><li>Modelagem de dados</li><li>Automação de processos</li></ul></div>
       <div class="tool"><h4 class="mono">Gestão e administração</h4><ul><li>Gestão de contratos</li><li>Contas a pagar</li><li>Controle de vigências</li><li>Gestão documental</li><li>Controle orçamentário</li><li>Pesquisa de preços</li><li>Processos administrativos</li></ul></div>
       <div class="tool"><h4 class="mono">Sistemas e plataformas</h4><ul><li>SEI</li><li>PNCP</li><li>Compras.gov.br</li><li>Banco de Preços</li><li>Sistemas de gestão financeira</li><li>Microsoft Word</li></ul></div>
       <div class="tool"><h4 class="mono">Inteligência artificial</h4><ul><li>Engenharia de prompt</li><li>IA generativa aplicada à rotina</li><li>Agentes inteligentes</li><li>Desenvolvimento com Claude Code</li></ul></div>
