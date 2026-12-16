@@ -98,7 +98,14 @@
     menuBtn.setAttribute('aria-label', o ? 'Fechar menu' : 'Abrir menu');
     menuBtn.querySelector('use').setAttribute('href', o ? '#i-close' : '#i-menu');
   };
-  menuBtn.addEventListener('click', () => setOpen(!top.classList.contains('is-open')));
+  menuBtn.addEventListener('click', () => {
+    const opening = !top.classList.contains('is-open');
+    setOpen(opening);
+    if (opening) requestAnimationFrame(() => links[0].focus());
+  });
+  top.addEventListener('focusout', event => {
+    if (event.relatedTarget && !top.contains(event.relatedTarget)) setOpen(false);
+  });
   $$('a', nav).forEach(a => a.addEventListener('click', () => setOpen(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('is-open')) { setOpen(false); menuBtn.focus(); } });
   document.addEventListener('click', e => { if (top.classList.contains('is-open') && !top.contains(e.target)) setOpen(false); });
@@ -386,54 +393,6 @@
     labels: D.MESES, values: D.gastos.map(g => g.total), projFrom: 10, h: 150,
     label: 'Linha de despesas mensais fictícias de janeiro a dezembro, com novembro e dezembro projetados'
   }));
-  const catTot = D.categorias.map(c => ({ n: c.nome, curto: c.curto, v: exec.reduce((s, g) => s + g[c.id], 0) }));
-  donut($id('h-donut'), catTot.map(c => ({ ...c, n: c.curto })), { label: 'Distribuição das despesas fictícias por categoria', center: [compact(totExec).replace('R$ ', ''), 'no ano'] });
-  hbars($id('h-proj'), [...D.contratos].sort((a, b) => a.projetado - b.projetado).slice(0, 5).map(c => ({ n: c.id, v: c.projetado, extra: c.objeto })), { label: 'Saldo projetado por contrato fictício' });
-
-  // alertas com "tempo real" simulado
-  const alertPool = [
-    ...D.contratos.filter(c => c.projetado < 0).map(c => ({ c: 'bad', t: `${c.id} · saldo pode acabar antes do fim da vigência` })),
-    ...D.contratos.filter(c => c.diasFim <= 120 && c.diasFim >= 0).map(c => ({ c: 'warn', t: `${c.id} · vigência termina em ${c.diasFim} dias` })),
-    ...D.contas.filter(c => c.situacao === 'proxima').slice(0, 4).map(c => ({ c: 'warn', t: `${c.favorecido} · vence em ${c.dias} dia${c.dias === 1 ? '' : 's'}` })),
-    { c: 'ok', t: 'Lançamentos de outubro conferidos' },
-    { c: 'info', t: 'Justificativas sincronizadas com a base' },
-    { c: 'bad', t: 'AG-01 · consumo 45% acima da referência' },
-    { c: 'ok', t: 'Relatório semanal gerado em PDF' }
-  ];
-  const alertsEl = $id('h-alerts');
-  let ai = 0;
-  const pushAlert = first => {
-    const a = alertPool[ai++ % alertPool.length];
-    const li = document.createElement('li');
-    li.className = 'a-' + a.c + (first ? '' : ' new');
-    const ic = a.c === 'ok' ? 'i-check' : a.c === 'info' ? 'i-sync' : a.c === 'bad' ? 'i-alert' : 'i-info';
-    li.innerHTML = `${icon(ic)}<span>${esc(a.t)}</span>`;
-    alertsEl.prepend(li);
-    while (alertsEl.children.length > 3) alertsEl.lastElementChild.remove();
-  };
-  for (let i = 0; i < 3; i++) pushAlert(true);
-  if (!reduce) {
-    let timer = null;
-    const io = new IntersectionObserver(es => {
-      es.forEach(e => {
-        if (e.isIntersecting && !timer) timer = setInterval(() => { if (!document.hidden) pushAlert(false); }, 3600);
-        else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
-      });
-    });
-    io.observe(alertsEl);
-  }
-
-  /* minigráficos da seção Atuação */
-  $$('[data-spark]').forEach(el => {
-    const v = el.dataset.spark.split(',').map(Number), w = 160, h = 34, max = Math.max(...v) * 1.1;
-    const s = mkSvg(el, w, h, 'Minigráfico de consumo fictício');
-    const pts = v.map((y, i) => `${(i / (v.length - 1) * (w - 6) + 3).toFixed(1)},${(h - 3 - y / max * (h - 6)).toFixed(1)}`);
-    svgEl('polyline', { points: pts.join(' '), class: 'line' }, s);
-    const peak = v.indexOf(Math.max(...v));
-    const [px, py] = pts[peak].split(',');
-    svgEl('circle', { cx: px, cy: py, r: 3.5, class: 'endpt endpt--warn' }, s);
-  });
-
   /* =========================================================
      CASE · Camada 1, fonte única
      ========================================================= */
@@ -569,7 +528,7 @@
     const tr = rows.find(r => r.dataset.id === justCt);
     const btn = tr && $('[data-just]', tr);
     if (btn) { btn.outerHTML = '<span class="chip info">Justificado</span>'; }
-    toast('Justificativa registrada na aplicação');
+    toast('Registro simulado neste navegador');
   });
   $id('sync-btn').addEventListener('click', () => {
     const btn = $id('sync-btn');
@@ -584,7 +543,7 @@
       });
       syncN.textContent = 0;
       btn.disabled = false; btn.classList.remove('spin');
-      toast('Justificativas sincronizadas com a planilha');
+      toast('Sincronização simulada neste navegador');
     }, reduce ? 50 : 900);
   });
   $id('app-print').addEventListener('click', () => {
@@ -597,35 +556,6 @@
 
   tabs($('.layers'));
 
-  /* =========================================================
-     ESCALA (calculada da base fictícia)
-     ========================================================= */
-  const totAno = D.gastos.reduce((s, g) => s + g.total, 0);
-  const scaleItems = [
-    [D.contratos.length, 'contratos de serviços e obras', v => int.format(v)],
-    [D.imoveis.length, 'imóveis próprios e locados', v => int.format(v)],
-    [D.estacionamentos.length, 'contratos de estacionamento', v => int.format(v)],
-    [D.medidores.length, 'medidores de água e energia', v => int.format(v)],
-    [D.contratos.reduce((s, c) => s + c.valor, 0), 'valor total dos contratos', compact],
-    [saldoTot, 'saldo disponível nos contratos', compact],
-    [totExec, 'executado de jan a out', compact],
-    [mediaMes, 'média mensal de gastos', compact],
-    [D.contas.length, 'contas acompanhadas por vencimento', v => int.format(v)],
-    [7, 'módulos de painéis gerenciais', v => int.format(v)]
-  ];
-  const scale = $id('scale');
-  scale.innerHTML = scaleItems.map(([v, l], i) => `<div class="scale__item"><strong class="mono" data-si="${i}">${scaleItems[i][2](v)}</strong><span>${l}</span></div>`).join('') +
-    `<p class="scale__note mono">Base fictícia · ${totAno > 0 ? 'projeção anual ' + compact(totAno) : ''} · referência ${D.HOJE.toLocaleDateString('pt-BR')}</p>`;
-  revealOnce($$('[data-si]', scale), el => { const [v, , f] = scaleItems[+el.dataset.si]; countUp(el, v, f); });
-
-  const catSorted = [...catTot].sort((a, b) => b.v - a.v);
-  hbars($id('s-cat'), catSorted.map(c => ({ n: c.n, v: c.v, extra: num.format(c.v / totExec * 100) + '% do total' })), { label: 'Despesas fictícias por categoria' });
-  const sit = [['vencida', 'Vencidas', 'neg'], ['proxima', 'Vencem em 7 dias', 'warn'], ['emdia', 'Em dia', 'pos'], ['pago', 'Pagas', 'muted']];
-  hbars($id('s-contas'), sit.map(([k, n, cls]) => ({ n, v: D.contas.filter(c => c.situacao === k).length, cls })), { label: 'Contas fictícias por situação', fmt: v => int.format(v) });
-
-  /* =========================================================
-     ANÁLISES · abas
-     ========================================================= */
   tabs($('.qtabs'));
 
   /* Q1 · simulador de saldo + gráfico mês a mês */
