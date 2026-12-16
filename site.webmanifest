@@ -1,12 +1,12 @@
 {
   "name": "Kleyton Gonçalves Silva · Portfólio",
-  "short_name": "Kleyton.G",
+  "short_name": "Kleyton",
   "icons": [
     { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ],
-  "theme_color": "#080B0D",
-  "background_color": "#080B0D",
+  "theme_color": "#102D43",
+  "background_color": "#102D43",
   "display": "standalone",
   "start_url": "./"
 }

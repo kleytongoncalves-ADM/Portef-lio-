@@ -65,10 +65,11 @@
       try { ok = document.execCommand('copy'); } catch (e2) {}
       t.remove();
     }
-    const old = label.textContent;
+    const old = btn.dataset.originalLabel ||= label.textContent;
+    clearTimeout(btn.restoreLabel);
     label.textContent = ok ? 'Copiado' : 'Copie manualmente';
     toast(ok ? 'E-mail copiado' : 'Não foi possível copiar: ' + text);
-    setTimeout(() => { label.textContent = old; }, 1800);
+    btn.restoreLabel = setTimeout(() => { label.textContent = old; }, 1800);
   }));
   $$('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
 
@@ -82,9 +83,10 @@
     const target = id && $id(id);
     if (!target) return;
     e.preventDefault();
+    if (target.matches('[role=tab]')) target.click();
     target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     history.pushState(null, '', '#' + id);
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
   });
 
@@ -101,7 +103,7 @@
   menuBtn.addEventListener('click', () => {
     const opening = !top.classList.contains('is-open');
     setOpen(opening);
-    if (opening) requestAnimationFrame(() => links[0].focus());
+    if (opening) links[0].focus({ preventScroll: true });
   });
   top.addEventListener('focusout', event => {
     if (event.relatedTarget && !top.contains(event.relatedTarget)) setOpen(false);
@@ -164,7 +166,7 @@
     el._raf = requestAnimationFrame(step);
     el._t = setTimeout(() => { cancelAnimationFrame(el._raf); el.textContent = fmt(to); }, dur + 80);
   };
-  const countUp = (el, to, fmt) => { el._v = 0; tween(el, to, fmt, 1100); };
+
 
   /* ---------- Dica flutuante dos gráficos ---------- */
   const tip = $id('tip');
@@ -385,7 +387,7 @@
   const pctPrazo = Math.round(pagas.filter(c => c.pagoNoPrazo).length / pagas.length * 100);
   const mediaMes = totExec / exec.length;
   const kpiTargets = { exec: [totExec, compact], saldo: [saldoTot, compact], risco: [emRisco, v => int.format(v)], prazo: [pctPrazo, v => int.format(v) + '%'] };
-  $$('[data-count]').forEach(el => { const [v, f] = kpiTargets[el.dataset.count]; countUp(el, v, f); });
+  $$('[data-count]').forEach(el => { const [v, f] = kpiTargets[el.dataset.count]; el.textContent = f(v); });
   $id('h-exec-d').textContent = `média ${compact(mediaMes)}/mês`;
   $id('h-saldo-d').textContent = `${D.contratos.length} contratos`;
 
@@ -745,6 +747,34 @@
      ========================================================= */
   tabs($('.ptabs'));
 
+  const openLinkedTab = () => {
+    const tab = $id(location.hash.slice(1));
+    if (tab?.matches('[role=tab]')) tab.click();
+  };
+  openLinkedTab();
+  addEventListener('hashchange', openLinkedTab);
+
+  // Simulação de medição de pintura com preço unitário de R$ 30.
+  const area = $id('area');
+  const paid = $id('paid');
+  const reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const updateMeasurement = () => {
+    const measured = area.valueAsNumber * 30;
+    const difference = measured - paid.valueAsNumber;
+    const amount = reais.format(Math.abs(difference));
+    $('output[for="area"]').value = area.value + ' m²';
+    $('output[for="paid"]').value = reais.format(paid.valueAsNumber);
+    $id('measured').textContent = reais.format(measured);
+    $id('completion').textContent = num.format(100 * area.valueAsNumber / Number(area.max)) + '%';
+    let message = 'O valor medido coincide com o pagamento registrado.';
+    if (difference > 0) message = 'O serviço medido supera o pagamento registrado em ' + amount + '.';
+    if (difference < 0) message = 'O pagamento registrado supera a medição em ' + amount + '. Confira os documentos.';
+    $id('balance').textContent = message;
+  };
+  area.addEventListener('input', updateMeasurement);
+  paid.addEventListener('input', updateMeasurement);
+  updateMeasurement();
+
   // Obras: serviço × material
   const ob = { serv: { emp: 210000, adit: 20000, exec: 160000, media: 12800 }, mat: { emp: 70000, adit: 10000, exec: 68000, media: 5800 } };
   const obMeses = 4;
@@ -799,7 +829,7 @@
 
   // Mapa de preços
   const prList = $id('pr-list');
-  prList.innerHTML = D.propostas.map((p, i) => `<label class="field price"><span>${esc(p.fonte)}</span><input type="number" min="0" step="1" inputmode="decimal" data-pr="${i}" value="${p.valor ?? ''}" placeholder="incompleta" aria-label="Valor de ${esc(p.fonte)}"></label>`).join('');
+  prList.innerHTML = D.propostas.map((p, i) => `<label class="field price"><span>${esc(p.fonte)}</span><input type="number" min="0.01" step="0.01" inputmode="decimal" data-pr="${i}" value="${p.valor ?? ''}" placeholder="incompleta" aria-label="Valor de ${esc(p.fonte)}"></label>`).join('');
   const calcPr = () => {
     const vals = $$('[data-pr]', prList).map(i => i.value.trim() === '' ? null : +i.value).filter(v => v != null && !isNaN(v) && v > 0).sort((a, b) => a - b);
     $$('[data-pr]', prList).forEach(i => i.closest('.price').classList.toggle('is-empty', i.value.trim() === ''));
