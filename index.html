@@ -27,7 +27,7 @@
     document.documentElement.classList.add('js');
     if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('rv');
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=20261216b">
+  <link rel="stylesheet" href="assets/site.css?v=20261222">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -165,7 +165,7 @@
       <p class="kicker mono">Projetos · Gestão contratual</p>
       <h2 id="t-case">Central de Contratos</h2>
       <p>Para acompanhar prazos e pagamentos sem repetir cadastros, desenvolvi controles no Google Planilhas e painéis de consulta. A versão web reúne essas informações em um só lugar.</p>
-      <p class="note">Painéis em uso pela equipe · Integração web em desenvolvimento com Next.js e Supabase</p>
+      <p class="note">Painéis em uso pela equipe · Integração web em desenvolvimento com Next.js, Supabase e Cloudflare</p>
       <p>Explore a simulação com dados fictícios. Selecione um contrato, consulte os painéis ou teste o registro de uma justificativa.</p>
       <div class="cta-row"><a class="btn btn--ghost" href="#sistemas">Planilhas</a><a class="btn btn--ghost" href="#p-precos">Mapa de preços</a><a class="btn btn--ghost" href="#civiobras">CiviObras</a></div>
     </header>
@@ -564,8 +564,15 @@
     <header class="sec__head">
       <p class="kicker mono">Projeto web · Em desenvolvimento</p>
       <h2 id="obra">CiviObras</h2>
-      <p>Como comparar o serviço executado com o valor registrado como pago? No CiviObras, reuni orçamento, medições e registros de pagamentos por obra. Usei Next.js, TypeScript e Supabase.</p>
+      <p>Como comparar o serviço executado com o valor registrado como pago? O CiviObras acompanha a obra pública do orçamento ao pagamento, com as mesmas informações para quem fiscaliza, mede e paga.</p>
+      <p class="note">Next.js, TypeScript, Supabase (PostgreSQL) e Cloudflare · Testes automatizados</p>
     </header>
+    <div class="skills civi-modules">
+      <article><h3>Orçamento e cotação</h3><p>Composições SINAPI, SICRO e SCO, curva ABC e mapa comparativo das propostas de fornecedores.</p></article>
+      <article><h3>Contrato e aditivos</h3><p>Planilha contratual, garantias, vigências, aditivos e apostilamentos em um só histórico.</p></article>
+      <article><h3>Medição e pagamento</h3><p>Boletim com memória de cálculo, glosas, retenções e aprovação por pessoas diferentes.</p></article>
+      <article><h3>Execução e controle</h3><p>Cronograma, diário de obra, acesso por perfil e registro das alterações.</p></article>
+    </div>
     <details class="card">
       <summary>Simular uma medição de obra</summary>
       <p>Exemplo fictício de pintura de uma fachada. O orçamento prevê 200 m² a R$ 30,00 por m².</p>
