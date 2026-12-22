@@ -799,9 +799,9 @@ body { overflow-wrap: anywhere; }
 .skills, .example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .skills article, .example div { border-left: 3px solid var(--green); padding-left: 18px; }
 .skills p, details p, .example dt { color: var(--text-2); margin-top: 6px; }
-.civi-modules { margin-bottom: 30px; }
+.web-modules { margin-bottom: 30px; }
 .example { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 24px; }
-.example dd { font-size: 1.3rem; font-weight: 650; }
+.example dd { margin: 0; font-size: 1.3rem; font-weight: 650; }
 summary { color: var(--green); font-weight: 650; cursor: pointer; }
 details[open] summary { margin-bottom: 16px; }
 .qtabs, .ptabs { flex-wrap: wrap; overflow: visible; }
@@ -928,7 +928,7 @@ details[open] summary { margin-bottom: 16px; }
   .console .preview { margin: 10px 0 0; }
   .console figcaption { flex-wrap: wrap; }
   .preview-link { border-top: 1px solid var(--line); padding: 16px 0 0; justify-content: space-between; font-size: .93rem; }
-  #trajetoria, #analises, #civiobras { background: var(--card); }
+  #trajetoria, #analises, #hk-obras { background: var(--card); }
   .sec h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.09; }
   .timeline .job:last-child { padding-bottom: 0; }
   .job .dots { color: var(--text-2); font-size: .96rem; }

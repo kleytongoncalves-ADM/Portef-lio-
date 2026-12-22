@@ -27,7 +27,7 @@
     document.documentElement.classList.add('js');
     if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('rv');
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=20261222">
+  <link rel="stylesheet" href="assets/site.css?v=20261222b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -167,7 +167,7 @@
       <p>Para acompanhar prazos e pagamentos sem repetir cadastros, desenvolvi controles no Google Planilhas e painéis de consulta. A versão web reúne essas informações em um só lugar.</p>
       <p class="note">Painéis em uso pela equipe · Integração web em desenvolvimento com Next.js, Supabase e Cloudflare</p>
       <p>Explore a simulação com dados fictícios. Selecione um contrato, consulte os painéis ou teste o registro de uma justificativa.</p>
-      <div class="cta-row"><a class="btn btn--ghost" href="#sistemas">Planilhas</a><a class="btn btn--ghost" href="#p-precos">Mapa de preços</a><a class="btn btn--ghost" href="#civiobras">CiviObras</a></div>
+      <div class="cta-row"><a class="btn btn--ghost" href="#sistemas">Planilhas</a><a class="btn btn--ghost" href="#p-precos">Mapa de preços</a><a class="btn btn--ghost" href="#hk-obras">HK Obras</a><a class="btn btn--ghost" href="#hk-estacionamentos">HK Estacionamentos</a></div>
     </header>
 
     <div class="layers" role="tablist" aria-label="Camadas do sistema">
@@ -559,15 +559,16 @@
   </div>
 </section>
 
-<section class="sec" id="civiobras" aria-labelledby="obra">
+<section class="sec" id="hk-obras" aria-labelledby="obra">
+  <span id="civiobras"></span>
   <div class="wrap">
     <header class="sec__head">
       <p class="kicker mono">Projeto web · Em desenvolvimento</p>
-      <h2 id="obra">CiviObras</h2>
-      <p>Como comparar o serviço executado com o valor registrado como pago? O CiviObras acompanha a obra pública do orçamento ao pagamento, com as mesmas informações para quem fiscaliza, mede e paga.</p>
+      <h2 id="obra">HK Obras</h2>
+      <p>Como comparar o serviço executado com o valor registrado como pago? O HK Obras acompanha a obra pública do orçamento ao pagamento, com as mesmas informações para quem fiscaliza, mede e paga.</p>
       <p class="note">Next.js, TypeScript, Supabase (PostgreSQL) e Cloudflare · Testes automatizados</p>
     </header>
-    <div class="skills civi-modules">
+    <div class="skills web-modules">
       <article><h3>Orçamento e cotação</h3><p>Composições SINAPI, SICRO e SCO, curva ABC e mapa comparativo das propostas de fornecedores.</p></article>
       <article><h3>Contrato e aditivos</h3><p>Planilha contratual, garantias, vigências, aditivos e apostilamentos em um só histórico.</p></article>
       <article><h3>Medição e pagamento</h3><p>Boletim com memória de cálculo, glosas, retenções e aprovação por pessoas diferentes.</p></article>
@@ -590,6 +591,36 @@
         <div><dt>Execução física</dt><dd id="completion">60%</dd></div>
       </dl>
       <p id="balance" role="status">O serviço medido supera o pagamento registrado em R$ 600,00.</p>
+    </details>
+  </div>
+</section>
+
+<section class="sec" id="hk-estacionamentos" aria-labelledby="t-hk">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="kicker mono">Projeto web · Em desenvolvimento</p>
+      <h2 id="t-hk">HK Estacionamentos</h2>
+      <p>Quantas vagas estão livres e quanto falta receber? O HK Estacionamentos reúne a operação e o financeiro de empresas com uma ou mais unidades.</p>
+      <p class="note">JavaScript, Cloudflare Workers e D1 (SQL) · Testes automatizados · Piloto com dados fictícios</p>
+    </header>
+    <div class="skills web-modules">
+      <article><h3>Entrada e saída</h3><p>Registro pela placa, ocupação das vagas e modalidades por hora, diária ou mensalidade.</p></article>
+      <article><h3>Financeiro</h3><p>Valores recebidos e a receber, mensalidades e despesas de cada unidade.</p></article>
+      <article><h3>Empresas e equipe</h3><p>Cada empresa vê apenas os próprios dados, e cada pessoa tem acesso conforme a função.</p></article>
+      <article><h3>Propostas e histórico</h3><p>Envio e acompanhamento de propostas comerciais, com registro das atividades.</p></article>
+    </div>
+    <details class="card">
+      <summary>Simular a saída de um veículo</summary>
+      <p>Exemplo fictício com tarifa de R$ 12,00 por hora. A hora iniciada é cobrada inteira.</p>
+      <div class="measure-controls">
+        <label>Tempo de permanência <output for="stay">2 h 20 min</output>
+          <input type="range" id="stay" min="10" max="600" step="10" value="140">
+        </label>
+      </div>
+      <dl class="example" role="status">
+        <div><dt>Horas cobradas</dt><dd id="stay-hours">3</dd></div>
+        <div><dt>Valor na saída</dt><dd id="stay-due">R$ 36,00</dd></div>
+      </dl>
     </details>
   </div>
 </section>
@@ -662,6 +693,6 @@
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
 <script src="assets/data.js" defer></script>
-<script src="assets/site.js?v=20261216b" defer></script>
+<script src="assets/site.js?v=20261222" defer></script>
 </body>
 </html>

@@ -759,6 +759,7 @@
   const paid = $id('paid');
   const reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const updateMeasurement = () => {
+    [area, paid].forEach(fillRange);
     const measured = area.valueAsNumber * 30;
     const difference = measured - paid.valueAsNumber;
     const amount = reais.format(Math.abs(difference));
@@ -774,6 +775,20 @@
   area.addEventListener('input', updateMeasurement);
   paid.addEventListener('input', updateMeasurement);
   updateMeasurement();
+
+  // Simulação de saída de veículo: hora iniciada é cobrada inteira, a R$ 12.
+  const stay = $id('stay');
+  const updateStay = () => {
+    fillRange(stay);
+    const minutes = stay.valueAsNumber;
+    const hours = Math.max(1, Math.ceil(minutes / 60));
+    const label = [Math.floor(minutes / 60) && Math.floor(minutes / 60) + ' h', minutes % 60 && minutes % 60 + ' min'];
+    $('output[for="stay"]').value = label.filter(Boolean).join(' ');
+    $id('stay-hours').textContent = hours;
+    $id('stay-due').textContent = reais.format(hours * 12);
+  };
+  stay.addEventListener('input', updateStay);
+  updateStay();
 
   // Obras: serviço × material
   const ob = { serv: { emp: 210000, adit: 20000, exec: 160000, media: 12800 }, mat: { emp: 70000, adit: 10000, exec: 68000, media: 5800 } };
